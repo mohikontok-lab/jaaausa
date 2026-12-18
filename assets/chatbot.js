@@ -50,14 +50,20 @@
     {
       id: "events",
       keys: ["event", "events", "upcoming", "program", "programs", "gathering", "celebration", "ইভেন্ট", "অনুষ্ঠান"],
-      en: "Our next big event is Pohela Boishakh \u2014 Saturday, May 8, 2027, at the Jamaica Performing Arts Center. Our annual winter festival, Himel Hawar Gaan o Adda, was last held November 14, 2026 at Angan Party Hall in Jamaica.",
-      bn: "পরবর্তী বড় ইভেন্ট: পহেলা বৈশাখ \u2014 শনিবার, ৮ মে, ২০২৭, জামাইকা পারফর্মিং আর্টস সেন্টার। আমাদের বার্ষিক শীতকালীন উৎসব হিমেল হাওয়ার গান ও আড্ডা সর্বশেষ অনুষ্ঠিত হয় ১৪ নভেম্বর, ২০২৬, জামাইকার আঙ্গান পার্টি হলে।"
+      en: "Upcoming events: International Mother Language Day \u2014 Sunday, February 21, 2027 (venue and time to be announced); and Pohela Boishakh (Bangla New Year) \u2014 Saturday, May 8, 2027, at the Jamaica Performing Arts Center.",
+      bn: "আসন্ন ইভেন্ট: আন্তর্জাতিক মাতৃভাষা দিবস \u2014 রবিবার, ২১ ফেব্রুয়ারি, ২০২৭ (ভেন্যু ও সময় পরে জানানো হবে); এবং পহেলা বৈশাখ (বাংলা নববর্ষ) \u2014 শনিবার, ৮ মে, ২০২৭, জামাইকা পারফর্মিং আর্টস সেন্টার।"
     },
     {
       id: "pohela",
       keys: ["pohela", "boishakh", "baishakh", "bengali new year", "bangla new year", "পহেলা", "বৈশাখ", "নববর্ষ"],
       en: "Pohela Boishakh \u2014 Saturday, May 8, 2027, Jamaica Performing Arts Center. Our Bangla New Year celebration.",
       bn: "পহেলা বৈশাখ \u2014 শনিবার, ৮ মে, ২০২৭, জামাইকা পারফর্মিং আর্টস সেন্টার। আমাদের বাংলা নববর্ষ উদযাপন।"
+    },
+    {
+      id: "mother-language-day",
+      keys: ["mother language", "international mother language", "february 21", "ekushey", "21 february", "মাতৃভাষা", "একুশে"],
+      en: "International Mother Language Day \u2014 Sunday, February 21, 2027. Venue and time to be announced.",
+      bn: "আন্তর্জাতিক মাতৃভাষা দিবস \u2014 রবিবার, ২১ ফেব্রুয়ারি, ২০২৭। ভেন্যু ও সময় পরে জানানো হবে।"
     },
     {
       id: "himel",
