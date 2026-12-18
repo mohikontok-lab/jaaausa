@@ -125,3 +125,39 @@ main a:hover { color: #0b3d20; }
 .footer-social a { display: inline-flex; line-height: 0; color: #ffffff; }
 .footer-social a:hover { color: #f2c94c; }
 .footer-social svg { width: 28px; height: 28px; }
+
+/* Audit fixes Dec 18, 2026 */
+/* Skip link: hidden until keyboard focus */
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 1200; background: #fffdf6; color: #14532d; font-family: Arial, Helvetica, sans-serif; font-weight: 700; padding: 0.7rem 1.1rem; border-radius: 0 0 8px 8px; }
+.skip-link:focus { top: 0; }
+/* Brand is now a home link */
+.brand a { color: #fff; text-decoration: none; }
+.brand a:hover { text-decoration: underline; }
+/* Activities intro/final link sat dark-on-dark-green (1.95:1): give
+   top-level main text the same solid panel as sections */
+main > h1, main > p {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+}
+main > h1 { color: var(--accent); margin-top: 0; }
+main > p a { color: #14532d; }
+/* Responsive media defaults (prevents overflow/CLS) */
+img, video { max-width: 100%; height: auto; }
+.icon-card img { height: 200px; }
+.site-banner img { height: auto; }
+/* Larger tap targets */
+.site-nav a { padding: 0.45rem 0.25rem; }
+.footer-social a { padding: 0.5rem; }
+.btn { max-width: 100%; overflow-wrap: break-word; text-align: center; }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  main { padding: 1rem 0.75rem 2rem; }
+  section, main > h1, main > p { padding: 1rem; }
+  .hero h1 { font-size: 2rem; }
+  .site-header { padding: 0.75rem 1rem; }
+  .site-nav { gap: 0.6rem 1rem; }
+  .site-banner img { height: 100px; }
+}

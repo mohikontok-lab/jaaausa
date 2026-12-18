@@ -178,3 +178,11 @@
   .jaaa-chat-launcher { right: 0.9rem; }
   .jaaa-chat-panel { right: 0.5rem; }
 }
+
+/* Audit fixes Dec 18, 2026: safe-area + small screens */
+.jaaa-chat-launcher { bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
+.jaaa-chat-panel { max-height: calc(100dvh - 7rem); }
+@media (max-width: 700px) {
+  .jaaa-chat-launcher { bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px)); }
+  .jaaa-chat-panel { bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)); }
+}

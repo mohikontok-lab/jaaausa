@@ -19,7 +19,7 @@
   var INSTAGRAM = "https://www.instagram.com/jaaa_usa/";
   var YOUTUBE = "https://www.youtube.com/@JAAAUSA";
   var MAIL = "mailto:jalumni.usa@gmail.com";
-  var NEWS_PAGE = "himel-hawar-weekly-bangalee-2026-11-21.html";
+  var NEWS_PAGE = "calling-all-ju-alumni-writers-2026-12-07.html";
 
   var KB = [
     {
@@ -37,8 +37,8 @@
     {
       id: "about",
       keys: ["about", "who are you", "what is jaaa", "what is jabian", "jaaa", "jabian", "organization", "nonprofit", "501", "সম্পর্কে", "জাবিয়ান"],
-      en: "Jabian USA (JAAA) is the Jahangirnagar Alumni Association of America \u2014 the alumni network of Jahangirnagar University graduates living in the United States. Based in Queens, New York, we\u2019re a 501(c)(3) nonprofit. Our motto: \u201cLets Join To Build The Better World Together.\u201d",
-      bn: "জাবিয়ান ইউএসএ (JAAA) \u2014 জাহাঙ্গীরনগর বিশ্ববিদ্যালয়ের প্রাক্তন শিক্ষার্থীদের সংগঠন, যুক্তরাষ্ট্রে। কুইন্স, নিউ ইয়র্কভিত্তিক ৫০১(c)(3) অলাভজনক সংস্থা। আমাদের মূলমন্ত্র: \u201cLets Join To Build The Better World Together।\u201d"
+      en: "Jabian USA (JAAA) is the Jahangirnagar Alumni Association of America \u2014 the alumni network of Jahangirnagar University graduates living in the United States. Based in Queens, New York, we\u2019re a 501(c)(3) nonprofit. Our motto: \u201cLet\u2019s Join To Build The Better World Together.\u201d",
+      bn: "জাবিয়ান ইউএসএ (JAAA) \u2014 জাহাঙ্গীরনগর বিশ্ববিদ্যালয়ের প্রাক্তন শিক্ষার্থীদের সংগঠন, যুক্তরাষ্ট্রে। কুইন্স, নিউ ইয়র্কভিত্তিক ৫০১(c)(3) অলাভজনক সংস্থা। আমাদের মূলমন্ত্র: \u201cLet\u2019s Join To Build The Better World Together।\u201d"
     },
     {
       id: "membership",
@@ -116,8 +116,8 @@
     {
       id: "news",
       keys: ["news", "weekly bangalee", "article", "coverage", "press", "খবর", "সংবাদ"],
-      en: "Latest news: Weekly Bangalee covered our Himel Hawar Gaan o Adda festival on November 21, 2026 \u2014 the children\u2019s photography exhibition, Rasha\u2019s 41 rare posters, and the evening cultural program.",
-      bn: "সর্বশেষ খবর: Weekly Bangalee (২১ নভেম্বর, ২০২৬) হিমেল হাওয়ার গান ও আড্ডা নিয়ে লিখেছে \u2014 শিশুদের ফটোগ্রাফি প্রদর্শনী ও রাশার ৪১টি দুর্লভ পোস্টার।",
+      en: "Latest news: JAAA invites writers, storytellers, and editors from all departments and batches of Jahangirnagar University to contribute to the jaaausa.org content hub (December 7, 2026). Also new on Activities: THEATER_LookBack1971 VICTORY by JAAA.",
+      bn: "সর্বশেষ খবর: jaaausa.org কনটেন্ট হাবের জন্য সকল বিভাগ ও ব্যাচের প্রাক্তন শিক্ষার্থীদের লেখা আহ্বান করা হয়েছে (৭ ডিসেম্বর, ২০২৬)। Activities পেজে নতুন ভিডিও: THEATER_LookBack1971 VICTORY by JAAA।",
       action: { en: "Read the story", bn: "খবরটি পড়ুন", href: NEWS_PAGE }
     }
   ];
@@ -159,6 +159,7 @@
     launcher.className = "jaaa-chat-launcher";
     launcher.type = "button";
     launcher.setAttribute("aria-label", UI.en.open);
+    launcher.setAttribute("aria-expanded", "false");
     launcher.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.6L5 21l3.2-1.5c1.2.3 2.5.5 3.8.5 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg>';
 
     var panel = document.createElement("div");
@@ -195,6 +196,7 @@
     input.className = "jaaa-chat-input";
     input.type = "text";
     input.setAttribute("autocomplete", "off");
+    input.setAttribute("aria-label", "Ask about JAAA");
     var sendBtn = document.createElement("button");
     sendBtn.className = "jaaa-chat-send";
     sendBtn.type = "button";
@@ -216,6 +218,7 @@
       panel.querySelector(".jaaa-chat-title").textContent = ui.title;
       panel.querySelector(".jaaa-chat-subtitle").textContent = ui.subtitle;
       input.placeholder = ui.placeholder;
+      input.setAttribute("aria-label", ui.placeholder);
       sendBtn.textContent = ui.send;
       langBtn.textContent = ui.langBtn;
       closeBtn.setAttribute("aria-label", ui.close);
@@ -248,8 +251,7 @@
           var a = document.createElement("a");
           a.className = "jaaa-chat-action";
           a.href = action.href;
-          a.target = "_blank";
-          a.rel = "noopener";
+          if (/^https?:/.test(action.href)) { a.target = "_blank"; a.rel = "noopener"; }
           a.textContent = action.label;
           div.appendChild(a);
         }
@@ -263,6 +265,7 @@
       var typing = document.createElement("div");
       typing.className = "jaaa-chat-msg jaaa-chat-msg-bot jaaa-chat-typing";
       typing.textContent = "\u2026";
+      typing.setAttribute("aria-hidden", "true");
       messages.appendChild(typing);
       messages.scrollTop = messages.scrollHeight;
       setTimeout(function () {
@@ -289,6 +292,7 @@
 
     function openPanel() {
       panel.hidden = false;
+      launcher.setAttribute("aria-expanded", "true");
       launcher.innerHTML = "\u2715";
       launcher.setAttribute("aria-label", UI[lang].close);
       if (!greeted) {
@@ -299,6 +303,7 @@
     }
     function closePanel() {
       panel.hidden = true;
+      launcher.setAttribute("aria-expanded", "false");
       launcher.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.6L5 21l3.2-1.5c1.2.3 2.5.5 3.8.5 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg>';
       launcher.setAttribute("aria-label", UI[lang].open);
       launcher.focus();
